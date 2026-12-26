@@ -55,7 +55,7 @@ function Details({ service }: { service: Service }) {
           </li>
         ))}
       </ul>
-      <Link to="/contact" className="svc-cta">
+      <Link to="/contact" data-track="cta" className="svc-cta">
         Start a Conversation
         <Arrow />
       </Link>

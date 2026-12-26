@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { attribution } from '../../analytics/attribution'
 
 // Contact form submission, shared by every contact page design: posts the
 // fields to /api/contact (which emails them via Resend) and tracks the status.
@@ -24,6 +25,7 @@ export function useContactForm() {
       services: data.getAll('services'),
       details: data.get('details'),
       website: data.get('website'), // honeypot
+      attribution: attribution(), // how they found the site
     }
 
     setStatus('sending')

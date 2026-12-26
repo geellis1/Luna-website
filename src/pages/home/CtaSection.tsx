@@ -42,7 +42,7 @@ export default function CtaSection() {
           </span>
           <span className="cta-b__together">Together.</span>
         </h2>
-        <Link to="/contact" className="cta-b__circle">
+        <Link to="/contact" data-track="cta" className="cta-b__circle">
           <span className="cta-b__circle-label">Let’s Chat</span>
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M8 24 24 8M11 8h13v13" />

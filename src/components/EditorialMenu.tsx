@@ -88,7 +88,7 @@ export default function EditorialMenu({ light, className = '' }: { light: boolea
   return (
     <header className={`nav nav--menu${light ? ' nav--on-light' : ''} ${className}`}>
       <div className="container nav__inner">
-        <Link to="/" className="logo">
+        <Link to="/" className="logo" data-track="nav">
           <span className="logo__mark" role="img" aria-label="Luna Civic Strategies" />
         </Link>
         <button
@@ -127,7 +127,7 @@ export default function EditorialMenu({ light, className = '' }: { light: boolea
                 </button>
               </div>
 
-              <nav aria-label="Main">
+              <nav aria-label="Main" data-track="nav">
                 <ol className="ed-menu__list">
                   {navLinks.map((l, i) => (
                     <li key={l.to} style={{ '--i': i } as CSSProperties}>

@@ -35,7 +35,7 @@ export default function HomeScrapbook() {
           </div>
 
           <div className="hero-foot scrap-hero__foot">
-            <Link to="/contact" className="button button--hero">
+            <Link to="/contact" data-track="cta" className="button button--hero">
               Let's Work Together
             </Link>
             <p>

@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import SiteTracking from './analytics/SiteTracking'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
 import SectionExplorer from './components/SectionExplorer'
@@ -9,6 +10,9 @@ import Home from './pages/home/Home'
 import Privacy from './pages/Privacy'
 import ReviewPage from './pages/review/ReviewPage'
 import Services from './pages/Services'
+
+// The private dashboard loads only when it's opened
+const Dashboard = lazy(() => import('./pages/analytics/Dashboard'))
 
 const titles: Record<string, string> = {
   '/': 'Luna Civic Strategies',
@@ -34,9 +38,19 @@ function RouteEffects() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  // Private, password-protected: no nav or footer, not tracked, not linked
+  if (/^\/analytics\/?$/.test(pathname)) {
+    return (
+      <Suspense fallback={null}>
+        <Dashboard />
+      </Suspense>
+    )
+  }
   return (
     <>
       <RouteEffects />
+      <SiteTracking />
       <Nav />
       <main>
         <Routes>
