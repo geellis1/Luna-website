@@ -20,7 +20,7 @@ export default function Footer() {
   // Worked out once, when the footer first renders
   const [moon] = useState(() => moonOn(new Date()))
   return (
-    <footer ref={ref} className={`ft${shown ? ' is-in' : ''}`} id="site-footer">
+    <footer ref={ref} className={`ft${shown ? ' is-in' : ''}`} id="site-footer" data-track="footer">
       {pathname === '/' && (
         <div className="ft-lead">
           <div className="ft__wrap ft-lead__row">
@@ -28,7 +28,7 @@ export default function Footer() {
               Every engagement begins with a{' '}
               <span className="ft-lead__accent">conversation</span>.
             </p>
-            <Link to="/contact" className="ft-lead__chat">
+            <Link to="/contact" data-track="cta" className="ft-lead__chat">
               <span className="ft-lead__chat-label">Let’s Chat</span>
               <svg viewBox="0 0 32 32" aria-hidden="true">
                 <path d="M8 24 24 8M11 8h13v13" />
@@ -58,7 +58,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <Link to="/contact" className="text-link ft__cta">
+            <Link to="/contact" data-track="cta" className="text-link ft__cta">
               Start a Conversation
             </Link>
           </nav>

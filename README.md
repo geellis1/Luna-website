@@ -22,6 +22,8 @@ Open http://localhost:5173. Note: `npm run dev` serves the pages only; the conta
 | Pages | `src/pages/` (Home, About, Services, Contact) |
 | Nav, footer, shared sections | `src/components/` |
 | Contact form email (Resend) | `api/contact.ts` |
+| Private Site Analytics dashboard (`/analytics`) | `src/pages/analytics/`, `api/analytics/`; setup in `docs/ANALYTICS.md` |
+| Page view, click and traffic-source tracking | `src/analytics/` |
 
 ## Swapping in real assets
 

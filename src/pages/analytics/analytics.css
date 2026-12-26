@@ -1,0 +1,341 @@
+/* ---------- Site Analytics (private) ----------
+   Cream page with white panels, Night Bordeaux text and Deep Crimson marks.
+   Loaded only at /analytics; every class starts with "an". */
+.an {
+  --rule: rgba(62, 25, 33, 0.16);
+  --quiet: rgba(62, 25, 33, 0.72);
+  min-height: 100vh;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 28px var(--gutter) 64px;
+  color: var(--bordeaux);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.an h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.4rem;
+}
+.an h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+.an h3 {
+  margin: 22px 0 10px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+.an p {
+  margin: 0;
+}
+.an button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.an :focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+.an-quiet {
+  color: var(--quiet);
+}
+.an-panel > .an-quiet:last-child:not(:nth-child(2)) {
+  margin-top: 16px;
+  font-size: 0.85rem;
+}
+.an .an-problem {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--red);
+  background: rgba(218, 26, 16, 0.07);
+}
+
+/* Sign-in */
+.an-signin {
+  display: grid;
+  gap: 10px;
+  max-width: 340px;
+  margin: 18vh auto 0;
+}
+.an-signin label {
+  margin-top: 12px;
+  font-weight: 700;
+}
+.an-signin input {
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--quiet);
+  border-radius: 4px;
+}
+.an .an-signin button {
+  padding: 11px;
+  font-weight: 700;
+  color: var(--cream);
+  background: var(--crimson);
+  border: 0;
+  border-radius: 4px;
+}
+.an-signin button:disabled {
+  opacity: 0.6;
+}
+.an-signin [role='alert'] {
+  min-height: 1.5em;
+  color: var(--crimson);
+}
+
+/* Layout */
+.an-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.an-link {
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.an-panel {
+  min-width: 0;
+  padding: 20px clamp(16px, 2vw, 24px) 24px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.an-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.an-panel--wide {
+  grid-column: 1 / -1;
+}
+.an-live__detail,
+.an-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+}
+.an-live__detail > *,
+.an-split > * {
+  min-width: 0;
+}
+.an-periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 12px;
+}
+.an .an-periods button {
+  padding: 7px 14px;
+  background: none;
+  border: 1px solid var(--quiet);
+  border-radius: 4px;
+}
+.an .an-periods [aria-pressed='true'] {
+  color: var(--cream);
+  background: var(--bordeaux);
+  border-color: var(--bordeaux);
+}
+
+/* Big numbers */
+.an-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 44px;
+  margin-bottom: 8px;
+}
+.an-tile {
+  color: var(--quiet);
+}
+.an-tile strong {
+  display: block;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--bordeaux);
+}
+.an-tile--main strong {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+/* Tables */
+.an-scroll {
+  overflow-x: auto;
+}
+.an table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.an th,
+.an td {
+  padding: 8px 16px 8px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+.an thead th {
+  font-size: 0.85rem;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.an tbody th {
+  font-weight: 400;
+}
+.an tr > :last-child {
+  padding-right: 0;
+}
+.an tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.an td small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--quiet);
+}
+.an .an-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.an-forms {
+  min-width: 760px;
+}
+.an-new {
+  margin-left: 8px;
+  padding: 1px 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--chartreuse);
+  border-radius: 3px;
+}
+
+/* Columns over time */
+.an-chart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  padding-top: 6px;
+  font-size: 0.8rem;
+  color: var(--quiet);
+}
+.an-chart__scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -0.7em;
+  height: calc(140px + 1.4em);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.an-chart__plot {
+  position: relative;
+  display: flex;
+  height: 140px;
+  border-bottom: 1px solid var(--quiet);
+  background:
+    linear-gradient(var(--rule), var(--rule)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) 0 50% / 100% 1px no-repeat;
+}
+.an-chart__slot {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 1px;
+}
+.an-chart__slot > div {
+  width: 100%;
+  max-width: 24px;
+  min-height: 2px;
+  background: var(--crimson);
+  border-radius: 4px 4px 0 0;
+}
+.an-chart__slot.is-active {
+  background: rgba(62, 25, 33, 0.08);
+}
+.an .an-chart__tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  z-index: 1;
+  width: 140px;
+  padding: 6px 8px;
+  text-align: center;
+  color: var(--cream);
+  background: var(--bordeaux);
+  border-radius: 4px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.an-chart__tip span {
+  display: block;
+}
+.an-chart__ends {
+  display: flex;
+  grid-column: 2;
+  justify-content: space-between;
+}
+.an-chart__table {
+  grid-column: 2;
+}
+.an-chart__table summary {
+  cursor: pointer;
+}
+.an-chart__table .an-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* Ranked bars */
+.an-bars {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.an-bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+}
+.an-bars__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.an-bars__track {
+  grid-column: 1 / -1;
+  height: 8px;
+  background: rgba(116, 23, 52, 0.09);
+  border-radius: 0 4px 4px 0;
+}
+.an-bars__track span {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  background: var(--crimson);
+  border-radius: 0 4px 4px 0;
+}
+
+@media (max-width: 800px) {
+  .an-grid,
+  .an-live__detail,
+  .an-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

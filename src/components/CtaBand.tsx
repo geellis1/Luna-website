@@ -8,7 +8,7 @@ export default function CtaBand() {
         <p className="lede">
           Every engagement begins with a conversation. Tell us about your work and your goals.
         </p>
-        <Link to="/contact" className="button button--cream">
+        <Link to="/contact" data-track="cta" className="button button--cream">
           Let's Work Together
         </Link>
       </div>

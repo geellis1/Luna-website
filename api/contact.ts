@@ -10,10 +10,16 @@
 //   CONTACT_TO_EMAIL       optional; defaults to kelli@lunacivicstrategies.com
 //   CONTACT_FROM_EMAIL     optional; defaults to website@lunacivicstrategies.com
 //
-// The email is what matters: if the sheet can't be reached, the submission
-// still goes through and the problem is logged in Vercel.
+// It also notes the submission for the private Site Analytics dashboard
+// (api/_lib/store.ts): skipped if the store isn't set up.
+//
+// The email is what matters: if the sheet or the dashboard's store can't be
+// reached, the submission still goes through and the problem is logged in
+// Vercel.
+import { randomUUID } from 'node:crypto'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { Resend } from 'resend'
+import { recordSubmission } from './_lib/store.js'
 
 const SERVICE_OPTIONS = ['Training', 'Project-based Consulting', 'Sustained Engagement', 'Not sure yet']
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -84,6 +90,29 @@ async function logToSheet(s: Submission) {
   if (!res.ok || !body.ok) throw new Error(`Sheet webhook: ${res.status} ${body.error ?? ''}`.trim())
 }
 
+// The dashboard's note of the submission: who, what they're interested in and
+// how they found the site (sent by src/analytics/attribution.ts). Leaves out
+// the email address, phone number and message.
+function logToDashboard(s: Submission, services: string[], attribution: unknown) {
+  const from = (typeof attribution === 'object' && attribution ? attribution : {}) as Record<string, unknown>
+  return recordSubmission({
+    id: randomUUID(),
+    at: Date.now(),
+    name: `${s.firstName} ${s.lastName}`,
+    organization: s.organization,
+    services,
+    source: str(from.source),
+    medium: str(from.medium),
+    campaign: str(from.campaign),
+    term: str(from.term),
+    content: str(from.content),
+    referrer: str(from.referrer),
+    landingPage: str(from.landingPage),
+    fromPage: str(from.fromPage),
+    page: str(from.page),
+  })
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
@@ -121,10 +150,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!EMAIL_RE.test(submission.email)) return res.status(400).json({ error: 'Please enter a valid email address.' })
   if (!services.length) return res.status(400).json({ error: 'Please choose what you’re interested in exploring.' })
 
-  // Email and sheet at the same time; only the email decides the outcome
-  const [email, sheet] = await Promise.allSettled([sendEmail(new Resend(RESEND_API_KEY), submission), logToSheet(submission)])
+  // All at the same time; only the email decides the outcome
+  const [email, sheet, dashboard] = await Promise.allSettled([
+    sendEmail(new Resend(RESEND_API_KEY), submission),
+    logToSheet(submission),
+    logToDashboard(submission, services, body.attribution),
+  ])
 
   if (sheet.status === 'rejected') console.error('Google Sheets logging failed:', sheet.reason)
+  if (dashboard.status === 'rejected') console.error('Dashboard logging failed:', dashboard.reason)
 
   const emailError = email.status === 'rejected' ? email.reason : email.value.error
   if (emailError) {
